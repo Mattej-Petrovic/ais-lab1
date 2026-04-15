@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-04-15T17:28:56.232471+00:00",
+  "source_report": "2026-04-15T12:58:06.820662+00:00",
+  "total_processed": 25,
+  "counts": {
+    "critical": 4,
+    "high": 14,
+    "medium": 7
+  },
+  "ip_blocks": 0,
+  "responses": [
+    {
+      "action": "block+log",
+      "ip_blocked": false,
+      "rule_id": 502,
+      "severity": "critical"
+    },
+    {
+      "action": "block+log",
+      "ip_blocked": false,
+      "rule_id": 502,
+      "severity": "critical"
+    },
+    {
+      "action": "block+log",
+      "ip_blocked": false,
+      "rule_id": 531,
+      "severity": "critical"
+    },
+    {
+      "action": "block+log",
+      "ip_blocked": false,
+      "rule_id": 5763,
+      "severity": "critical"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 506,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 503,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 531,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 550,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 550,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 550,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 550,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 100006,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 550,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 550,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 531,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 550,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 2502,
+      "severity": "high"
+    },
+    {
+      "action": "log+alert",
+      "rule_id": 2502,
+      "severity": "high"
+    },
+    {
+      "action": "log",
+      "rule_id": 502,
+      "severity": "medium"
+    },
+    {
+      "action": "log",
+      "rule_id": 19003,
+      "severity": "medium"
+    },
+    {
+      "action": "log",
+      "rule_id": 19003,
+      "severity": "medium"
+    },
+    {
+      "action": "log",
+      "rule_id": 501,
+      "severity": "medium"
+    },
+    {
+      "action": "log",
+      "rule_id": 5503,
+      "severity": "medium"
+    },
+    {
+      "action": "log",
+      "rule_id": 5503,
+      "severity": "medium"
+    },
+    {
+      "action": "log",
+      "rule_id": 5503,
+      "severity": "medium"
+    }
+  ]
+}
