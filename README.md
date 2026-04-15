@@ -42,3 +42,11 @@
 - Skannintervall: 300 sek (5 min) for labben
 - FIM verifierat: andring av /etc/ssh/sshd_config genererade "Integrity checksum changed"-larm inom sekunder
 - Konfiguration sparad i configs/ossec-agent.conf
+
+### Steg 8: Active Response (2026-04-15)
+- Active response konfigurerad i managerns ossec.conf
+- firewall-drop-command redan inbyggt i Wazuh-managern
+- AR 1: firewall-drop vid regler 100001/100002 (brute force), timeout 600 sek
+- AR 2: firewall-drop vid level >= 12, timeout 1800 sek
+- Manager omladdad, alla processer körande, agent Active
+- Konfiguration sparad i configs/ossec-manager.conf
