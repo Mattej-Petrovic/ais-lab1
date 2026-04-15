@@ -60,7 +60,11 @@
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 grep -r '100001\\\\|100002\\\\|100003\\\\|100004\\\\|100005\\\\|100006' /var/ossec/logs/ossec.log 2>&1 | tail -5 || echo 'Inga fel i loggen for dessa regel-ID'\")",
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 tail -10 /var/ossec/logs/ossec.log 2>&1\")",
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 /var/ossec/bin/agent_control -l 2>&1\")",
-      "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"cd /home/mattej/ais-2026/lab1 && git add -A && git commit -m 'Steg 6: Skapa 6 egna detektionsregler i local_rules.xml' 2>&1\")"
+      "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"cd /home/mattej/ais-2026/lab1 && git add -A && git commit -m 'Steg 6: Skapa 6 egna detektionsregler i local_rules.xml' 2>&1\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"grep -n 'syscheck' /var/ossec/etc/ossec.conf | head -20\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"sed -n '100,149p' /var/ossec/etc/ossec.conf\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"cp /var/ossec/etc/ossec.conf /var/ossec/etc/ossec.conf.bak && echo 'Backup OK'\")",
+      "Bash(wsl -d *)"
     ]
   }
 }

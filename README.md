@@ -35,3 +35,10 @@
 - 100006: Upprepade sudo/su-fel (3+ pa 60 sek), niva 9
 - Syntax verifierad med `wazuh-analysisd -t` (inga fel)
 - Manager omladdad och agent fortfarande Active
+
+### Steg 7: File Integrity Monitoring (2026-04-15)
+- syscheck konfigurerad i agentens ossec.conf
+- Realtidsövervakning aktiverad för: /etc/passwd, /etc/shadow, /etc/sudoers, /etc/ssh/sshd_config, /etc/crontab, /var/spool/cron
+- Skannintervall: 300 sek (5 min) for labben
+- FIM verifierat: andring av /etc/ssh/sshd_config genererade "Integrity checksum changed"-larm inom sekunder
+- Konfiguration sparad i configs/ossec-agent.conf
