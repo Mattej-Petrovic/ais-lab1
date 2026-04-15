@@ -50,3 +50,16 @@
 - AR 2: firewall-drop vid level >= 12, timeout 1800 sek
 - Manager omladdad, alla processer körande, agent Active
 - Konfiguration sparad i configs/ossec-manager.conf
+
+### Steg 9: Dashboard-visualiseringar (2026-04-15)
+- 4 visualiseringar skapade i Wazuh Dashboard (manuellt)
+- Dashboard: "Labb1 - Säkerhetsöversikt"
+- Skärmdumpar i screenshots/
+
+### Steg 10: Simulerade attacker (2026-04-15)
+- SSH-server startad i WSL (OpenSSH 8.9p1, port 22)
+- Hydra brute force: 10 försök mot root → larm nivå 10 (regel 5763 + 100006)
+- nmap -sV mot localhost → portskanning loggad
+- FIM-test: ändring av /etc/crontab → "Integrity checksum changed" inom 30 sek
+- 18 nya larm under testet (495→513)
+- Resultat dokumenterat i docs/attack_test_results.md
