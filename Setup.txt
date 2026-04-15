@@ -1,0 +1,295 @@
+Labbmiljö Setup Guide
+Vecka 1 — Boiler Room-uppgift | Nätverks-, OT- & AI-säkerhet | Chas Academy 2026
+
+Mål: När du är klar med den här guiden har du en fullt fungerande labbmiljö för hela kursen. Alla verktyg installerade, verifierade och redo. Du ska kunna börja Lab 1 direkt nästa vecka utan att behöva installera någonting.
+Gör det här idag. Förra kursen visade att de som inte hade sin miljö redo förlorade tid varje vecka på att felsöka installationer istället för att lära sig. Gör det rätt en gång — nu.
+Steg 0 — Vad behöver du?
+Under kursen kommer du använda:
+
+Linux-miljö — Ubuntu 22.04+ (VM, WSL2, eller nativt)
+Docker + Docker Compose — Alla labbar kör i containrar
+Python 3.10+ — AI/ML-komponenter
+Git + GitHub-konto — Inlämningar och grupprojekt
+Wireshark — Nätverksanalys (Lab 2)
+Textredigerare — VS Code rekommenderas
+Minst 8 GB RAM och 40 GB ledigt diskutrymme
+Steg 1 — Linux-miljö
+Välj det alternativ som passar din maskin:
+
+macOS
+macOS har en Unix-grund som funkar bra. Du behöver inte en separat Linux-VM för de flesta moment. Docker Desktop kör Linux-containrar nativt.
+
+# Installera Homebrew (om du inte redan har det)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# Verifiera
+brew --version
+Apple Silicon (M1/M2/M3/M4): Docker Desktop hanterar plattformsemulering automatiskt. Vissa images är långsammare än på Intel — det är normalt. Du behöver INTE göra något speciellt.
+Windows
+Installera WSL2 med Ubuntu — allt körs i WSL-terminalen, inte i PowerShell.
+
+# Öppna PowerShell som administratör
+wsl --install -d Ubuntu-22.04
+
+# Starta om datorn när det är klart
+# Öppna Ubuntu från Start-menyn och skapa användare
+Viktigt: All labbutveckling sker i WSL-terminalen. Installera Docker Desktop och aktivera "Use WSL 2 based engine" under Settings. Allt annat (VS Code, Wireshark) kan köras från Windows men filerna ska ligga i WSL.
+Linux
+Du är redo. Kontrollera att du kör Ubuntu 22.04+ eller Debian 12+.
+
+cat /etc/os-release
+Verifiering: Du ska kunna öppna en terminal och köra:
+uname -a
+# Ska visa Linux (eller Darwin på macOS)
+Steg 2 — Docker & Docker Compose
+macOS
+# Installera Docker Desktop
+brew install --cask docker
+
+# Starta Docker Desktop från Applications
+# Vänta tills ikonen i menyraden visar "Docker Desktop is running"
+Minneskonfiguration: Öppna Docker Desktop → Settings → Resources → sätt Memory till minst 8 GB och CPU till minst 4 kärnor. Wazuh kraschar annars.
+Windows (WSL2)
+Installera Docker Desktop för Windows. Under Settings:
+
+General → "Use WSL 2 based engine" — aktiverat
+Resources → WSL Integration → aktivera för din Ubuntu-distro
+Resources → Memory: minst 8 GB
+Linux
+# Installera Docker Engine (inte Desktop)
+curl -fsSL https://get.docker.com | sh
+
+# Lägg till din användare i docker-gruppen (så du slipper sudo)
+sudo usermod -aG docker $USER
+
+# Logga ut och in igen, sedan:
+docker run hello-world
+Verifiering — kör båda:
+# Docker fungerar
+docker run hello-world
+
+# Docker Compose fungerar
+docker compose version
+# Ska visa v2.x.x
+Om docker run hello-world skriver "Hello from Docker!" — du är klar.
+
+Steg 3 — Python 3.10+
+macOS
+brew install python@3.12
+Windows (i WSL-terminalen)
+sudo apt update && sudo apt install -y python3 python3-pip python3-venv
+Linux
+sudo apt update && sudo apt install -y python3 python3-pip python3-venv
+Skapa en virtuell miljö för kursen (göra detta nu undviker problem senare):
+
+# Skapa arbetskatalog för hela kursen
+mkdir -p ~/ais-2026 && cd ~/ais-2026
+
+# Skapa virtuell miljö
+python3 -m venv venv
+
+# Aktivera (gör detta varje gång du öppnar en ny terminal)
+source venv/bin/activate
+
+# Installera grundbibliotek som används i Lab 1 och grupprojektet
+pip install scikit-learn pandas numpy matplotlib requests
+Verifiering:
+python3 --version
+# Ska visa 3.10 eller högre
+
+# Testa att scikit-learn funkar
+python3 -c "from sklearn.ensemble import IsolationForest; print('ML ready')"
+# Ska skriva "ML ready"
+Steg 4 — Git & GitHub
+# Installera git (om det inte redan finns)
+# macOS: brew install git
+# Linux/WSL: sudo apt install -y git
+
+# Konfigurera (använd din chasacademy-mejl)
+git config --global user.name "Ditt Namn"
+git config --global user.email "ditt.namn@chasacademy.se"
+
+# Generera SSH-nyckel för GitHub (om du inte redan har en)
+ssh-keygen -t ed25519 -C "ditt.namn@chasacademy.se"
+
+# Kopiera nyckeln
+# macOS: cat ~/.ssh/id_ed25519.pub | pbcopy
+# Linux: cat ~/.ssh/id_ed25519.pub
+# Windows/WSL: cat ~/.ssh/id_ed25519.pub | clip.exe
+Lägg till nyckeln på GitHub: github.com/settings/keys → New SSH key → klistra in.
+
+Verifiering:
+ssh -T git@github.com
+# Ska svara: "Hi username! You've successfully authenticated..."
+Skapa dina kursrepon
+Ni lärde er GitHub i DevSecOps — använd det. Varje labb ska ha ett eget repo. Det ger er versionshistorik, backup, och gör inlämningen enkel (ni skickar GitHub-länken).
+
+# Skapa repo för Lab 1
+mkdir -p ~/ais-2026/lab1 && cd ~/ais-2026/lab1
+git init
+git branch -M main
+echo "# Lab 1 — Centraliserad säkerhetsövervakning" > README.md
+echo "venv/" > .gitignore
+echo "*.pyc" >> .gitignore
+echo "__pycache__/" >> .gitignore
+git add . && git commit -m "Initial commit"
+
+# Skapa repo på GitHub (gh CLI eller via github.com) och pusha
+# gh repo create ais-lab1 --private --source=. --push
+# Eller manuellt: skapa repo på github.com, sedan:
+# git remote add origin git@github.com:DITT-ANVÄNDARNAMN/ais-lab1.git
+# git push -u origin main
+Rekommenderad repostruktur:
+lab1/
+├── README.md              # Beskrivning, setup-instruktioner
+├── .gitignore             # venv/, *.pyc, __pycache__/
+├── docker-compose.yml     # Wazuh-stack
+├── configs/               # Egna regler, FIM-config, active response
+├── scripts/               # Python-skript (anomaly_detector.py, etc.)
+├── screenshots/           # Dashboard-skärmdumpar
+└── docs/
+    └── architecture.md    # Arkitekturdokumentation
+Tips från DevSecOps:
+Committa ofta: Varje steg i labben = en commit. "Steg 3: Agent registrerad och ansluten" — inte en jättecommit i slutet.
+Brancha inte i onödan: Det här är individuella labbar, inte teamprojekt. Jobba direkt på main.
+Privat repo: Labbarna innehåller säkerhetskonfigurationer — håll repot privat.
+README som loggbok: Skriv kort vad du gjort i varje del. Det blir din dokumentation och inlämning.
+Steg 5 — Wireshark
+macOS
+brew install --cask wireshark
+Windows
+Ladda ner från wireshark.org och installera. Aktivera Npcap under installationen.
+
+Linux
+sudo apt install -y wireshark tcpdump
+# Välj "Yes" när den frågar om non-root users ska få captura
+Du behöver också tcpdump för att fånga trafik inne i containrar:
+
+# macOS
+brew install tcpdump
+
+# Linux/WSL (brukar vara förinstallerat)
+sudo apt install -y tcpdump
+Verifiering:
+wireshark --version
+tcpdump --version
+Steg 6 — VS Code (rekommenderat)
+macOS
+brew install --cask visual-studio-code
+Windows
+Ladda ner från code.visualstudio.com. Installera extensionen "WSL" så att VS Code kan öppna filer direkt i din WSL-miljö.
+
+Linux
+sudo snap install code --classic
+Rekommenderade extensions:
+
+ms-python.python — Python-stöd
+ms-azuretools.vscode-docker — Docker-stöd
+redhat.vscode-yaml — YAML (Docker Compose, Suricata-regler)
+Steg 7 — Pre-pull tunga Docker-images
+Varför? Wazuh-stacken är över 3 GB. Om 35 studenter pullar samtidigt på tisdagsmorgon vecka 2 går det långsamt. Gör det nu när du har tid och bra nätet.
+# Wazuh-stack (Lab 1 — vecka 2-4)
+docker pull wazuh/wazuh-manager:4.9.0
+docker pull wazuh/wazuh-indexer:4.9.0
+docker pull wazuh/wazuh-dashboard:4.9.0
+
+# OT/ICS-verktyg (Lab 2 — vecka 6-8)
+# OpenPLC finns inte på Docker Hub — bygg från källkod:
+git clone https://github.com/thiagoralves/OpenPLC_v3.git /tmp/OpenPLC_v3
+docker build -t openplc:v3 /tmp/OpenPLC_v3
+
+docker pull jasonish/suricata:latest
+
+# Verifiering
+docker images | grep -E "wazuh|openplc|suricata"
+OBS: OpenPLC-imagen byggs lokalt (~5-10 min) eftersom den inte finns på Docker Hub. Klona och bygg den nu så slipper du vänta under labbveckan.
+Verifiering: Du ska se minst 5 images listade. Total storlek ca 4-5 GB.
+docker images --format "{{.Repository}}:{{.Tag}} — {{.Size}}" | grep -E "wazuh|openplc|suricata"
+Steg 8 — Testa hela stacken
+Sluttest: kör allt ihop för att verifiera att din miljö fungerar.
+
+mkdir -p ~/ais-2026/test && cd ~/ais-2026/test
+
+# Skapa en enkel docker-compose för att testa
+cat > docker-compose.yml <<'EOF'
+services:
+  test-web:
+    image: nginx:alpine
+    ports:
+      - "8888:80"
+  test-python:
+    image: python:3.12-slim
+    command: python -c "from sklearn.ensemble import IsolationForest; print('ML container works')"
+    volumes:
+      - ../venv:/app/venv
+EOF
+
+# Starta
+docker compose up -d test-web
+docker compose run --rm test-python
+
+# Testa att webservern svarar
+curl -s http://localhost:8888 | head -5
+
+# Rensa upp
+docker compose down
+Slutverifiering — checklista:
+# Kör detta script för att verifiera allt på en gång
+echo "=== AIS 2026 — Miljöverifiering ==="
+echo ""
+echo -n "Docker:         " && docker --version 2>/dev/null || echo "SAKNAS"
+echo -n "Docker Compose: " && docker compose version 2>/dev/null || echo "SAKNAS"
+echo -n "Python:         " && python3 --version 2>/dev/null || echo "SAKNAS"
+echo -n "Git:            " && git --version 2>/dev/null || echo "SAKNAS"
+echo -n "Wireshark:      " && wireshark --version 2>/dev/null | head -1 || echo "SAKNAS"
+echo -n "tcpdump:        " && tcpdump --version 2>&1 | head -1 || echo "SAKNAS"
+echo ""
+echo -n "Docker daemon:  " && docker info > /dev/null 2>&1 && echo "KÖR" || echo "STOPPAD"
+echo -n "Docker RAM:     " && docker info 2>/dev/null | grep "Total Memory" || echo "?"
+echo -n "Disk ledigt:    " && df -h ~ | tail -1 | awk '{print $4}'
+echo ""
+echo -n "Wazuh Manager:  " && docker images wazuh/wazuh-manager:4.9.0 --format "OK ({{.Size}})" 2>/dev/null || echo "EJ PULLAD"
+echo -n "Wazuh Indexer:  " && docker images wazuh/wazuh-indexer:4.9.0 --format "OK ({{.Size}})" 2>/dev/null || echo "EJ PULLAD"
+echo -n "Wazuh Dashboard:" && docker images wazuh/wazuh-dashboard:4.9.0 --format "OK ({{.Size}})" 2>/dev/null || echo "EJ PULLAD"
+echo -n "OpenPLC:        " && docker images openplc:v3 --format "OK ({{.Size}})" 2>/dev/null || echo "EJ BYGGD"
+echo -n "Suricata:       " && docker images jasonish/suricata:latest --format "OK ({{.Size}})" 2>/dev/null || echo "EJ PULLAD"
+echo ""
+echo -n "Python ML:      " && python3 -c "from sklearn.ensemble import IsolationForest; print('OK')" 2>/dev/null || echo "SAKNAS (pip install scikit-learn)"
+echo -n "GitHub SSH:     " && ssh -T git@github.com 2>&1 | grep -q "successfully" && echo "OK" || echo "EJ KONFIGURERAD"
+echo ""
+echo "=== Klart! Allt som visar OK/KÖR är redo. ==="
+Vanliga problem och lösningar
+"docker: command not found"
+macOS: Starta Docker Desktop från Applications först.
+Windows: Öppna Docker Desktop och vänta tills den är "running". Kör sedan kommandot i WSL-terminalen, inte PowerShell.
+Linux: Starta docker-daemonen: sudo systemctl start docker
+"permission denied" vid docker-kommandon (Linux)
+Du har inte lagt till din användare i docker-gruppen:
+
+sudo usermod -aG docker $USER
+# Logga ut och in igen (eller kör: newgrp docker)
+"No space left on device"
+Docker äter diskutrymme. Rensa gammalt:
+
+# Visa hur mycket Docker använder
+docker system df
+
+# Ta bort oanvända images, containrar och volumes
+docker system prune -a --volumes
+"pip install" misslyckas
+Se till att du är i din venv: source ~/ais-2026/venv/bin/activate
+Uppdatera pip först: pip install --upgrade pip
+På Linux kan du behöva build-verktyg: sudo apt install -y build-essential python3-dev
+WSL2 är långsam / Docker är långsam på Windows
+Lagra dina filer inuti WSL (t.ex. ~/ais-2026/), inte på Windows-disken (/mnt/c/). Filsystemet över gränserna är 10x långsammare.
+Stäng onödiga Windows-appar — WSL delar RAM med Windows.
+Klar?
+Om verifieringsskriptet visar OK på allt — gratulerar, du är redo för hela kursen.
+
+Om någonting saknas eller inte funkar:
+
+Läs felmeddelandet
+Fråga någon i ditt team
+Gör en sökning — någon har haft samma problem
+Skriv en ticket i portalen med vad du testat
+Nästa vecka börjar Lab 1 — då ska du vara redo.
