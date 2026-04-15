@@ -1,50 +1,20 @@
 {
-  "generated_at": "2026-04-15T12:58:06.820662+00:00",
-  "total_anomalies": 25,
+  "generated_at": "2026-04-15T17:43:59.922046+00:00",
+  "total_anomalies": 22,
   "severity_counts": {
-    "critical": 4,
-    "high": 14,
-    "medium": 7
+    "critical": 8,
+    "high": 4,
+    "medium": 10
   },
   "alerts": [
     {
-      "timestamp": "2026-04-15T07:50:46.978Z",
-      "rule_id": 502,
-      "rule_level": 3,
-      "description": "Wazuh server started.",
-      "agent": "wazuh.manager",
-      "severity": "critical",
-      "score": -0.1801588429514528,
-      "actions": [
-        "Blockera käll-IP omedelbart (firewall-drop)",
-        "Eskalera till SOC-operatör",
-        "Starta incidentrespons-playbook",
-        "Samla in forensiska bevis"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:38:02.150Z",
-      "rule_id": 502,
-      "rule_level": 3,
-      "description": "Wazuh server started.",
-      "agent": "wazuh.manager",
-      "severity": "critical",
-      "score": -0.15142987698783406,
-      "actions": [
-        "Blockera käll-IP omedelbart (firewall-drop)",
-        "Eskalera till SOC-operatör",
-        "Starta incidentrespons-playbook",
-        "Samla in forensiska bevis"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:50:49.678Z",
-      "rule_id": 531,
-      "rule_level": 7,
-      "description": "Partition usage reached 100% (disk space monitor).",
+      "timestamp": "2026-04-15T12:57:49.513Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
       "agent": "MATQKO",
       "severity": "critical",
-      "score": -0.1423052171216017,
+      "score": -0.03147177446359606,
       "actions": [
         "Blockera käll-IP omedelbart (firewall-drop)",
         "Eskalera till SOC-operatör",
@@ -53,13 +23,13 @@
       ]
     },
     {
-      "timestamp": "2026-04-15T08:18:37.513Z",
-      "rule_id": 5763,
+      "timestamp": "2026-04-15T17:35:58.652Z",
+      "rule_id": 100001,
       "rule_level": 10,
-      "description": "sshd: brute force trying to get access to the system. Authentication failed.",
+      "description": "SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)",
       "agent": "MATQKO",
       "severity": "critical",
-      "score": -0.06151602189028704,
+      "score": -0.021032230311126,
       "actions": [
         "Blockera käll-IP omedelbart (firewall-drop)",
         "Eskalera till SOC-operatör",
@@ -68,97 +38,103 @@
       ]
     },
     {
-      "timestamp": "2026-04-15T07:39:52.888Z",
-      "rule_id": 506,
+      "timestamp": "2026-04-15T17:28:56.691Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "severity": "critical",
+      "score": -0.017779962396842985,
+      "actions": [
+        "Blockera käll-IP omedelbart (firewall-drop)",
+        "Eskalera till SOC-operatör",
+        "Starta incidentrespons-playbook",
+        "Samla in forensiska bevis"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:28:56.689Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "severity": "critical",
+      "score": -0.017779962396842985,
+      "actions": [
+        "Blockera käll-IP omedelbart (firewall-drop)",
+        "Eskalera till SOC-operatör",
+        "Starta incidentrespons-playbook",
+        "Samla in forensiska bevis"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:28:56.688Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "severity": "critical",
+      "score": -0.017779962396842985,
+      "actions": [
+        "Blockera käll-IP omedelbart (firewall-drop)",
+        "Eskalera till SOC-operatör",
+        "Starta incidentrespons-playbook",
+        "Samla in forensiska bevis"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:28:56.685Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "severity": "critical",
+      "score": -0.017779962396842985,
+      "actions": [
+        "Blockera käll-IP omedelbart (firewall-drop)",
+        "Eskalera till SOC-operatör",
+        "Starta incidentrespons-playbook",
+        "Samla in forensiska bevis"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:36:04.776Z",
+      "rule_id": 100001,
+      "rule_level": 10,
+      "description": "SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)",
+      "agent": "MATQKO",
+      "severity": "critical",
+      "score": -0.01305327889767205,
+      "actions": [
+        "Blockera käll-IP omedelbart (firewall-drop)",
+        "Eskalera till SOC-operatör",
+        "Starta incidentrespons-playbook",
+        "Samla in forensiska bevis"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:36:00.683Z",
+      "rule_id": 100001,
+      "rule_level": 10,
+      "description": "SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)",
+      "agent": "MATQKO",
+      "severity": "critical",
+      "score": -0.01305327889767205,
+      "actions": [
+        "Blockera käll-IP omedelbart (firewall-drop)",
+        "Eskalera till SOC-operatör",
+        "Starta incidentrespons-playbook",
+        "Samla in forensiska bevis"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T12:43:42.524Z",
+      "rule_id": 502,
       "rule_level": 3,
-      "description": "Wazuh agent stopped.",
-      "agent": "MATQKO",
+      "description": "Wazuh server started.",
+      "agent": "wazuh.manager",
       "severity": "high",
-      "score": -0.12147183701331765,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:39:55.113Z",
-      "rule_id": 503,
-      "rule_level": 3,
-      "description": "Wazuh agent started.",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.12049931435522399,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:39:58.268Z",
-      "rule_id": 531,
-      "rule_level": 7,
-      "description": "Partition usage reached 100% (disk space monitor).",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.11720576211930323,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:41:17.767Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.10569061027475102,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:41:13.663Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.10569061027475102,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:40:08.721Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.10236709547064327,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:40:49.113Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.10236709547064327,
+      "score": -0.09272619671049454,
       "actions": [
         "Granska käll-IP mot hotintelligens",
         "Kontrollera relaterade larm senaste 15 min",
@@ -172,7 +148,7 @@
       "description": "Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack",
       "agent": "MATQKO",
       "severity": "high",
-      "score": -0.09877624851521982,
+      "score": -0.06313223763465015,
       "actions": [
         "Granska käll-IP mot hotintelligens",
         "Kontrollera relaterade larm senaste 15 min",
@@ -180,13 +156,13 @@
       ]
     },
     {
-      "timestamp": "2026-04-15T08:19:10.262Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
+      "timestamp": "2026-04-15T08:18:31.515Z",
+      "rule_id": 100006,
+      "rule_level": 9,
+      "description": "Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack",
       "agent": "MATQKO",
       "severity": "high",
-      "score": -0.09691290908887018,
+      "score": -0.06313223763465015,
       "actions": [
         "Granska käll-IP mot hotintelligens",
         "Kontrollera relaterade larm senaste 15 min",
@@ -194,13 +170,13 @@
       ]
     },
     {
-      "timestamp": "2026-04-15T08:19:13.263Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
+      "timestamp": "2026-04-15T17:35:58.652Z",
+      "rule_id": 100006,
+      "rule_level": 9,
+      "description": "Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack",
       "agent": "MATQKO",
       "severity": "high",
-      "score": -0.09691290908887018,
+      "score": -0.015676211207560575,
       "actions": [
         "Granska käll-IP mot hotintelligens",
         "Kontrollera relaterade larm senaste 15 min",
@@ -208,147 +184,130 @@
       ]
     },
     {
-      "timestamp": "2026-04-15T07:22:15.699Z",
-      "rule_id": 531,
-      "rule_level": 7,
-      "description": "Partition usage reached 100% (disk space monitor).",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.08704095623789954,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:20:57.868Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.07923885215882975,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:41.518Z",
-      "rule_id": 2502,
-      "rule_level": 10,
-      "description": "syslog: User missed the password more than one time",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.05428133496966603,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:41.518Z",
-      "rule_id": 2502,
-      "rule_level": 10,
-      "description": "syslog: User missed the password more than one time",
-      "agent": "MATQKO",
-      "severity": "high",
-      "score": -0.05428133496966603,
-      "actions": [
-        "Granska käll-IP mot hotintelligens",
-        "Kontrollera relaterade larm senaste 15 min",
-        "Överväg temporär blockering"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:11:26.557Z",
+      "timestamp": "2026-04-15T17:26:02.660Z",
       "rule_id": 502,
       "rule_level": 3,
       "description": "Wazuh server started.",
       "agent": "wazuh.manager",
       "severity": "medium",
-      "score": -0.0774025575730457,
+      "score": -0.05546105202368834,
       "actions": [
         "Logga för trend-analys",
         "Bevaka om mönstret upprepas"
       ]
     },
     {
-      "timestamp": "2026-04-15T07:11:34.765Z",
-      "rule_id": 19003,
-      "rule_level": 5,
-      "description": "SCA summary: CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.: Score less than 80% (53)",
-      "agent": "wazuh.manager",
+      "timestamp": "2026-04-15T17:00:20.006Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
       "severity": "medium",
-      "score": -0.07302140145234304,
+      "score": -0.04536107516924548,
       "actions": [
         "Logga för trend-analys",
         "Bevaka om mönstret upprepas"
       ]
     },
     {
-      "timestamp": "2026-04-15T07:11:45.656Z",
-      "rule_id": 19003,
-      "rule_level": 5,
-      "description": "SCA summary: CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.: Score less than 80% (53)",
-      "agent": "wazuh.manager",
+      "timestamp": "2026-04-15T15:00:05.508Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
       "severity": "medium",
-      "score": -0.07302140145234304,
+      "score": -0.04353577585024959,
       "actions": [
         "Logga för trend-analys",
         "Bevaka om mönstret upprepas"
       ]
     },
     {
-      "timestamp": "2026-04-15T07:22:12.611Z",
-      "rule_id": 501,
+      "timestamp": "2026-04-15T08:48:47.929Z",
+      "rule_id": 100010,
+      "rule_level": 7,
+      "description": "AI-anomalidetektering: avvikande handelse identifierad",
+      "agent": "MATQKO",
+      "severity": "medium",
+      "score": -0.03572200501023337,
+      "actions": [
+        "Logga för trend-analys",
+        "Bevaka om mönstret upprepas"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T08:48:47.929Z",
+      "rule_id": 100010,
+      "rule_level": 7,
+      "description": "AI-anomalidetektering: avvikande handelse identifierad",
+      "agent": "MATQKO",
+      "severity": "medium",
+      "score": -0.03572200501023337,
+      "actions": [
+        "Logga för trend-analys",
+        "Bevaka om mönstret upprepas"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T11:00:03.358Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
+      "severity": "medium",
+      "score": -0.018564363149690677,
+      "actions": [
+        "Logga för trend-analys",
+        "Bevaka om mönstret upprepas"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T11:00:03.358Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
+      "severity": "medium",
+      "score": -0.018564363149690677,
+      "actions": [
+        "Logga för trend-analys",
+        "Bevaka om mönstret upprepas"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T12:43:36.069Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
+      "severity": "medium",
+      "score": -0.012756207858037327,
+      "actions": [
+        "Logga för trend-analys",
+        "Bevaka om mönstret upprepas"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T12:55:53.345Z",
+      "rule_id": 100012,
+      "rule_level": 7,
+      "description": "AI-anomalidetektering: medium prioritet",
+      "agent": "MATQKO",
+      "severity": "medium",
+      "score": -0.0011167759380502629,
+      "actions": [
+        "Logga för trend-analys",
+        "Bevaka om mönstret upprepas"
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T12:54:39.957Z",
+      "rule_id": 502,
       "rule_level": 3,
-      "description": "New wazuh agent connected.",
-      "agent": "MATQKO",
+      "description": "Wazuh server started.",
+      "agent": "wazuh.manager",
       "severity": "medium",
-      "score": -0.053671747869477704,
-      "actions": [
-        "Logga för trend-analys",
-        "Bevaka om mönstret upprepas"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:31.515Z",
-      "rule_id": 5503,
-      "rule_level": 5,
-      "description": "PAM: User login failed.",
-      "agent": "MATQKO",
-      "severity": "medium",
-      "score": -0.043603573916343064,
-      "actions": [
-        "Logga för trend-analys",
-        "Bevaka om mönstret upprepas"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:31.463Z",
-      "rule_id": 5503,
-      "rule_level": 5,
-      "description": "PAM: User login failed.",
-      "agent": "MATQKO",
-      "severity": "medium",
-      "score": -0.043603573916343064,
-      "actions": [
-        "Logga för trend-analys",
-        "Bevaka om mönstret upprepas"
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:31.515Z",
-      "rule_id": 5503,
-      "rule_level": 5,
-      "description": "PAM: User login failed.",
-      "agent": "MATQKO",
-      "severity": "medium",
-      "score": -0.043603573916343064,
+      "score": -0.0004851195741280012,
       "actions": [
         "Logga för trend-analys",
         "Bevaka om mönstret upprepas"

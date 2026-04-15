@@ -1,0 +1,57 @@
+2026-04-15 19:28:56 [INFO] === Responsplaybook startad ===
+2026-04-15 19:28:56 [INFO] Rapport: 2026-04-15T12:58:06.820662+00:00  |  Totalt larm: 25
+2026-04-15 19:28:56 [CRITICAL] [CRITICAL] regel=502 nivå=3 ip= desc=Wazuh server started.
+2026-04-15 19:28:56 [CRITICAL] [CRITICAL] regel=502 nivå=3 ip= desc=Wazuh server started.
+2026-04-15 19:28:56 [CRITICAL] [CRITICAL] regel=531 nivå=7 ip= desc=Partition usage reached 100% (disk space monitor).
+2026-04-15 19:28:56 [CRITICAL] [CRITICAL] regel=5763 nivå=10 ip= desc=sshd: brute force trying to get access to the system. Authentication failed.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=506 nivå=3 ip= desc=Wazuh agent stopped.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=503 nivå=3 ip= desc=Wazuh agent started.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=531 nivå=7 ip= desc=Partition usage reached 100% (disk space monitor).
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=550 nivå=7 ip= desc=Integrity checksum changed.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=550 nivå=7 ip= desc=Integrity checksum changed.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=550 nivå=7 ip= desc=Integrity checksum changed.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=550 nivå=7 ip= desc=Integrity checksum changed.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=100006 nivå=9 ip= desc=Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=550 nivå=7 ip= desc=Integrity checksum changed.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=550 nivå=7 ip= desc=Integrity checksum changed.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=531 nivå=7 ip= desc=Partition usage reached 100% (disk space monitor).
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=550 nivå=7 ip= desc=Integrity checksum changed.
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=2502 nivå=10 ip= desc=syslog: User missed the password more than one time
+2026-04-15 19:28:56 [WARNING] [HIGH] regel=2502 nivå=10 ip= desc=syslog: User missed the password more than one time
+2026-04-15 19:28:56 [INFO] [MEDIUM] regel=502 nivå=3 desc=Wazuh server started.
+2026-04-15 19:28:56 [INFO] [MEDIUM] regel=19003 nivå=5 desc=SCA summary: CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.: Score less than 80% (53)
+2026-04-15 19:28:56 [INFO] [MEDIUM] regel=19003 nivå=5 desc=SCA summary: CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.: Score less than 80% (53)
+2026-04-15 19:28:56 [INFO] [MEDIUM] regel=501 nivå=3 desc=New wazuh agent connected.
+2026-04-15 19:28:56 [INFO] [MEDIUM] regel=5503 nivå=5 desc=PAM: User login failed.
+2026-04-15 19:28:56 [INFO] [MEDIUM] regel=5503 nivå=5 desc=PAM: User login failed.
+2026-04-15 19:28:56 [INFO] [MEDIUM] regel=5503 nivå=5 desc=PAM: User login failed.
+2026-04-15 19:28:56 [INFO] === Sammanfattning ===
+2026-04-15 19:28:56 [INFO] Critical: 4  |  High: 14  |  Medium: 7
+2026-04-15 19:28:56 [INFO] IP-blockeringar genomförda: 0
+2026-04-15 19:44:07 [INFO] === Responsplaybook startad ===
+2026-04-15 19:44:07 [INFO] Rapport: 2026-04-15T17:43:59.922046+00:00  |  Totalt larm: 22
+2026-04-15 19:44:07 [CRITICAL] [CRITICAL] regel=100010 nivå=13 ip= desc=AI-larm: KRITISK prioritet - omedelbar atgard kravs
+2026-04-15 19:44:07 [CRITICAL] [CRITICAL] regel=100001 nivå=10 ip= desc=SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)
+2026-04-15 19:44:07 [CRITICAL] [CRITICAL] regel=100010 nivå=13 ip= desc=AI-larm: KRITISK prioritet - omedelbar atgard kravs
+2026-04-15 19:44:07 [CRITICAL] [CRITICAL] regel=100010 nivå=13 ip= desc=AI-larm: KRITISK prioritet - omedelbar atgard kravs
+2026-04-15 19:44:07 [CRITICAL] [CRITICAL] regel=100010 nivå=13 ip= desc=AI-larm: KRITISK prioritet - omedelbar atgard kravs
+2026-04-15 19:44:07 [CRITICAL] [CRITICAL] regel=100010 nivå=13 ip= desc=AI-larm: KRITISK prioritet - omedelbar atgard kravs
+2026-04-15 19:44:07 [CRITICAL] [CRITICAL] regel=100001 nivå=10 ip= desc=SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)
+2026-04-15 19:44:07 [CRITICAL] [CRITICAL] regel=100001 nivå=10 ip= desc=SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)
+2026-04-15 19:44:07 [WARNING] [HIGH] regel=502 nivå=3 ip= desc=Wazuh server started.
+2026-04-15 19:44:07 [WARNING] [HIGH] regel=100006 nivå=9 ip= desc=Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack
+2026-04-15 19:44:07 [WARNING] [HIGH] regel=100006 nivå=9 ip= desc=Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack
+2026-04-15 19:44:07 [WARNING] [HIGH] regel=100006 nivå=9 ip= desc=Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=502 nivå=3 desc=Wazuh server started.
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=531 nivå=7 desc=Partition usage reached 100% (disk space monitor).
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=531 nivå=7 desc=Partition usage reached 100% (disk space monitor).
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=100010 nivå=7 desc=AI-anomalidetektering: avvikande handelse identifierad
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=100010 nivå=7 desc=AI-anomalidetektering: avvikande handelse identifierad
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=531 nivå=7 desc=Partition usage reached 100% (disk space monitor).
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=531 nivå=7 desc=Partition usage reached 100% (disk space monitor).
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=531 nivå=7 desc=Partition usage reached 100% (disk space monitor).
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=100012 nivå=7 desc=AI-anomalidetektering: medium prioritet
+2026-04-15 19:44:07 [INFO] [MEDIUM] regel=502 nivå=3 desc=Wazuh server started.
+2026-04-15 19:44:07 [INFO] === Sammanfattning ===
+2026-04-15 19:44:07 [INFO] Critical: 8  |  High: 4  |  Medium: 10
+2026-04-15 19:44:07 [INFO] IP-blockeringar genomförda: 0

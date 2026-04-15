@@ -1,187 +1,25 @@
 {
-  "generated_at": "2026-04-15T08:41:54.800311Z",
-  "total_alerts": 529,
-  "anomalies_detected": 25,
+  "generated_at": "2026-04-15T17:43:25.072305Z",
+  "total_alerts": 500,
+  "anomalies_detected": 22,
   "contamination": 0.05,
   "anomalies": [
     {
-      "timestamp": "2026-04-15T07:50:46.978Z",
+      "timestamp": "2026-04-15T12:43:42.524Z",
       "rule_id": 502,
       "rule_level": 3,
       "description": "Wazuh server started.",
       "agent": "wazuh.manager",
       "location": "wazuh-monitord",
-      "anomaly_score": -0.1801588429514528,
-      "severity": "critical",
+      "anomaly_score": -0.09272619671049454,
+      "severity": "high",
       "feature_vector": [
-        7.0,
-        50.0,
+        12.0,
+        43.0,
         3.0,
         502.0,
         0.0,
-        2.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:38:02.150Z",
-      "rule_id": 502,
-      "rule_level": 3,
-      "description": "Wazuh server started.",
-      "agent": "wazuh.manager",
-      "location": "wazuh-monitord",
-      "anomaly_score": -0.15142987698783406,
-      "severity": "critical",
-      "feature_vector": [
-        7.0,
-        38.0,
-        3.0,
-        502.0,
-        0.0,
-        1.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:50:49.678Z",
-      "rule_id": 531,
-      "rule_level": 7,
-      "description": "Partition usage reached 100% (disk space monitor).",
-      "agent": "MATQKO",
-      "location": "df -P",
-      "anomaly_score": -0.1423052171216017,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        50.0,
-        7.0,
-        531.0,
-        1.0,
-        2.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:39:52.888Z",
-      "rule_id": 506,
-      "rule_level": 3,
-      "description": "Wazuh agent stopped.",
-      "agent": "MATQKO",
-      "location": "wazuh-remoted",
-      "anomaly_score": -0.12147183701331765,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        39.0,
-        3.0,
-        506.0,
-        1.0,
-        3.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:39:55.113Z",
-      "rule_id": 503,
-      "rule_level": 3,
-      "description": "Wazuh agent started.",
-      "agent": "MATQKO",
-      "location": "wazuh-agent",
-      "anomaly_score": -0.12049931435522399,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        39.0,
-        3.0,
-        503.0,
-        1.0,
-        3.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:39:58.268Z",
-      "rule_id": 531,
-      "rule_level": 7,
-      "description": "Partition usage reached 100% (disk space monitor).",
-      "agent": "MATQKO",
-      "location": "df -P",
-      "anomaly_score": -0.11720576211930323,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        39.0,
-        7.0,
-        531.0,
-        1.0,
-        3.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:41:17.767Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "location": "syscheck",
-      "anomaly_score": -0.10569061027475102,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        41.0,
-        7.0,
-        550.0,
-        1.0,
-        2.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:41:13.663Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "location": "syscheck",
-      "anomaly_score": -0.10569061027475102,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        41.0,
-        7.0,
-        550.0,
-        1.0,
-        2.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:40:08.721Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "location": "syscheck",
-      "anomaly_score": -0.10236709547064327,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        40.0,
-        7.0,
-        550.0,
-        1.0,
-        2.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:40:49.113Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "location": "syscheck",
-      "anomaly_score": -0.10236709547064327,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        40.0,
-        7.0,
-        550.0,
-        1.0,
-        2.0
+        211.0
       ]
     },
     {
@@ -191,7 +29,7 @@
       "description": "Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack",
       "agent": "MATQKO",
       "location": "journald",
-      "anomaly_score": -0.09877624851521982,
+      "anomaly_score": -0.06313223763465015,
       "severity": "high",
       "feature_vector": [
         8.0,
@@ -199,259 +37,367 @@
         9.0,
         100006.0,
         1.0,
-        104.0
+        48.0
       ]
     },
     {
-      "timestamp": "2026-04-15T08:19:10.262Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
+      "timestamp": "2026-04-15T08:18:31.515Z",
+      "rule_id": 100006,
+      "rule_level": 9,
+      "description": "Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack",
       "agent": "MATQKO",
-      "location": "syscheck",
-      "anomaly_score": -0.09691290908887018,
+      "location": "journald",
+      "anomaly_score": -0.06313223763465015,
       "severity": "high",
       "feature_vector": [
         8.0,
-        19.0,
-        7.0,
-        550.0,
+        18.0,
+        9.0,
+        100006.0,
         1.0,
-        2.0
+        48.0
       ]
     },
     {
-      "timestamp": "2026-04-15T08:19:13.263Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "location": "syscheck",
-      "anomaly_score": -0.09691290908887018,
-      "severity": "high",
-      "feature_vector": [
-        8.0,
-        19.0,
-        7.0,
-        550.0,
-        1.0,
-        2.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:22:15.699Z",
-      "rule_id": 531,
-      "rule_level": 7,
-      "description": "Partition usage reached 100% (disk space monitor).",
-      "agent": "MATQKO",
-      "location": "df -P",
-      "anomaly_score": -0.08704095623789954,
-      "severity": "high",
-      "feature_vector": [
-        7.0,
-        22.0,
-        7.0,
-        531.0,
-        1.0,
-        211.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:20:57.868Z",
-      "rule_id": 550,
-      "rule_level": 7,
-      "description": "Integrity checksum changed.",
-      "agent": "MATQKO",
-      "location": "syscheck",
-      "anomaly_score": -0.07923885215882975,
-      "severity": "high",
-      "feature_vector": [
-        8.0,
-        20.0,
-        7.0,
-        550.0,
-        1.0,
-        16.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:11:26.557Z",
+      "timestamp": "2026-04-15T17:26:02.660Z",
       "rule_id": 502,
       "rule_level": 3,
       "description": "Wazuh server started.",
       "agent": "wazuh.manager",
       "location": "wazuh-monitord",
-      "anomaly_score": -0.0774025575730457,
+      "anomaly_score": -0.05546105202368834,
       "severity": "high",
       "feature_vector": [
-        7.0,
-        11.0,
+        17.0,
+        26.0,
         3.0,
         502.0,
         0.0,
-        186.0
+        2.0
       ]
     },
     {
-      "timestamp": "2026-04-15T07:11:34.765Z",
-      "rule_id": 19003,
-      "rule_level": 5,
-      "description": "SCA summary: CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.: Score less than 80% (53)",
-      "agent": "wazuh.manager",
-      "location": "sca",
-      "anomaly_score": -0.07302140145234304,
-      "severity": "high",
+      "timestamp": "2026-04-15T17:00:20.006Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
+      "location": "df -P",
+      "anomaly_score": -0.04536107516924548,
+      "severity": "medium",
       "feature_vector": [
-        7.0,
-        11.0,
-        5.0,
-        19003.0,
+        17.0,
         0.0,
-        186.0
+        7.0,
+        531.0,
+        2.0,
+        1.0
       ]
     },
     {
-      "timestamp": "2026-04-15T07:11:45.656Z",
-      "rule_id": 19003,
-      "rule_level": 5,
-      "description": "SCA summary: CIS Benchmark for Amazon Linux 2023 Benchmark v1.0.0.: Score less than 80% (53)",
-      "agent": "wazuh.manager",
-      "location": "sca",
-      "anomaly_score": -0.07302140145234304,
-      "severity": "high",
+      "timestamp": "2026-04-15T15:00:05.508Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
+      "location": "df -P",
+      "anomaly_score": -0.04353577585024959,
+      "severity": "medium",
       "feature_vector": [
-        7.0,
-        11.0,
-        5.0,
-        19003.0,
+        15.0,
         0.0,
-        186.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:37.513Z",
-      "rule_id": 5763,
-      "rule_level": 10,
-      "description": "sshd: brute force trying to get access to the system. Authentication failed.",
-      "agent": "MATQKO",
-      "location": "journald",
-      "anomaly_score": -0.06151602189028704,
-      "severity": "high",
-      "feature_vector": [
-        8.0,
-        18.0,
-        10.0,
-        5763.0,
-        1.0,
-        104.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:41.518Z",
-      "rule_id": 2502,
-      "rule_level": 10,
-      "description": "syslog: User missed the password more than one time",
-      "agent": "MATQKO",
-      "location": "journald",
-      "anomaly_score": -0.05428133496966603,
-      "severity": "high",
-      "feature_vector": [
-        8.0,
-        18.0,
-        10.0,
-        2502.0,
-        1.0,
-        104.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:41.518Z",
-      "rule_id": 2502,
-      "rule_level": 10,
-      "description": "syslog: User missed the password more than one time",
-      "agent": "MATQKO",
-      "location": "journald",
-      "anomaly_score": -0.05428133496966603,
-      "severity": "high",
-      "feature_vector": [
-        8.0,
-        18.0,
-        10.0,
-        2502.0,
-        1.0,
-        104.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T07:22:12.611Z",
-      "rule_id": 501,
-      "rule_level": 3,
-      "description": "New wazuh agent connected.",
-      "agent": "MATQKO",
-      "location": "wazuh-agent",
-      "anomaly_score": -0.053671747869477704,
-      "severity": "high",
-      "feature_vector": [
         7.0,
-        22.0,
-        3.0,
-        501.0,
+        531.0,
+        2.0,
+        1.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T08:48:47.929Z",
+      "rule_id": 100010,
+      "rule_level": 7,
+      "description": "AI-anomalidetektering: avvikande handelse identifierad",
+      "agent": "MATQKO",
+      "location": "/var/log/ai_alerts.log",
+      "anomaly_score": -0.03572200501023337,
+      "severity": "medium",
+      "feature_vector": [
+        8.0,
+        48.0,
+        7.0,
+        100010.0,
         1.0,
+        2.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T08:48:47.929Z",
+      "rule_id": 100010,
+      "rule_level": 7,
+      "description": "AI-anomalidetektering: avvikande handelse identifierad",
+      "agent": "MATQKO",
+      "location": "/var/log/ai_alerts.log",
+      "anomaly_score": -0.03572200501023337,
+      "severity": "medium",
+      "feature_vector": [
+        8.0,
+        48.0,
+        7.0,
+        100010.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T12:57:49.513Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "location": "/var/log/ai_alerts.log",
+      "anomaly_score": -0.03147177446359606,
+      "severity": "critical",
+      "feature_vector": [
+        12.0,
+        57.0,
+        13.0,
+        100010.0,
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:35:58.652Z",
+      "rule_id": 100001,
+      "rule_level": 10,
+      "description": "SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)",
+      "agent": "MATQKO",
+      "location": "journald",
+      "anomaly_score": -0.021032230311126,
+      "severity": "high",
+      "feature_vector": [
+        17.0,
+        35.0,
+        10.0,
+        100001.0,
+        2.0,
+        10.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T11:00:03.358Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
+      "location": "df -P",
+      "anomaly_score": -0.018564363149690677,
+      "severity": "medium",
+      "feature_vector": [
+        11.0,
+        0.0,
+        7.0,
+        531.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T11:00:03.358Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
+      "location": "df -P",
+      "anomaly_score": -0.018564363149690677,
+      "severity": "medium",
+      "feature_vector": [
+        11.0,
+        0.0,
+        7.0,
+        531.0,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:28:56.691Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "location": "/var/log/ai_alerts.log",
+      "anomaly_score": -0.017779962396842985,
+      "severity": "critical",
+      "feature_vector": [
+        17.0,
+        28.0,
+        13.0,
+        100010.0,
+        2.0,
+        22.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:28:56.689Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "location": "/var/log/ai_alerts.log",
+      "anomaly_score": -0.017779962396842985,
+      "severity": "critical",
+      "feature_vector": [
+        17.0,
+        28.0,
+        13.0,
+        100010.0,
+        2.0,
+        22.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:28:56.688Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "location": "/var/log/ai_alerts.log",
+      "anomaly_score": -0.017779962396842985,
+      "severity": "critical",
+      "feature_vector": [
+        17.0,
+        28.0,
+        13.0,
+        100010.0,
+        2.0,
+        22.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:28:56.685Z",
+      "rule_id": 100010,
+      "rule_level": 13,
+      "description": "AI-larm: KRITISK prioritet - omedelbar atgard kravs",
+      "agent": "MATQKO",
+      "location": "/var/log/ai_alerts.log",
+      "anomaly_score": -0.017779962396842985,
+      "severity": "critical",
+      "feature_vector": [
+        17.0,
+        28.0,
+        13.0,
+        100010.0,
+        2.0,
+        22.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:35:58.652Z",
+      "rule_id": 100006,
+      "rule_level": 9,
+      "description": "Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack",
+      "agent": "MATQKO",
+      "location": "journald",
+      "anomaly_score": -0.015676211207560575,
+      "severity": "high",
+      "feature_vector": [
+        17.0,
+        35.0,
+        9.0,
+        100006.0,
+        2.0,
+        10.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:36:04.776Z",
+      "rule_id": 100001,
+      "rule_level": 10,
+      "description": "SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)",
+      "agent": "MATQKO",
+      "location": "journald",
+      "anomaly_score": -0.01305327889767205,
+      "severity": "high",
+      "feature_vector": [
+        17.0,
+        36.0,
+        10.0,
+        100001.0,
+        2.0,
+        12.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T17:36:00.683Z",
+      "rule_id": 100001,
+      "rule_level": 10,
+      "description": "SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)",
+      "agent": "MATQKO",
+      "location": "journald",
+      "anomaly_score": -0.01305327889767205,
+      "severity": "high",
+      "feature_vector": [
+        17.0,
+        36.0,
+        10.0,
+        100001.0,
+        2.0,
+        12.0
+      ]
+    },
+    {
+      "timestamp": "2026-04-15T12:43:36.069Z",
+      "rule_id": 531,
+      "rule_level": 7,
+      "description": "Partition usage reached 100% (disk space monitor).",
+      "agent": "MATQKO",
+      "location": "df -P",
+      "anomaly_score": -0.012756207858037327,
+      "severity": "medium",
+      "feature_vector": [
+        12.0,
+        43.0,
+        7.0,
+        531.0,
+        2.0,
         211.0
       ]
     },
     {
-      "timestamp": "2026-04-15T08:18:31.515Z",
-      "rule_id": 5503,
-      "rule_level": 5,
-      "description": "PAM: User login failed.",
+      "timestamp": "2026-04-15T12:55:53.345Z",
+      "rule_id": 100012,
+      "rule_level": 7,
+      "description": "AI-anomalidetektering: medium prioritet",
       "agent": "MATQKO",
-      "location": "journald",
-      "anomaly_score": -0.043603573916343064,
+      "location": "/var/log/ai_alerts.log",
+      "anomaly_score": -0.0011167759380502629,
       "severity": "medium",
       "feature_vector": [
-        8.0,
-        18.0,
-        5.0,
-        5503.0,
-        1.0,
-        104.0
+        12.0,
+        55.0,
+        7.0,
+        100012.0,
+        2.0,
+        3.0
       ]
     },
     {
-      "timestamp": "2026-04-15T08:18:31.463Z",
-      "rule_id": 5503,
-      "rule_level": 5,
-      "description": "PAM: User login failed.",
-      "agent": "MATQKO",
-      "location": "journald",
-      "anomaly_score": -0.043603573916343064,
+      "timestamp": "2026-04-15T12:54:39.957Z",
+      "rule_id": 502,
+      "rule_level": 3,
+      "description": "Wazuh server started.",
+      "agent": "wazuh.manager",
+      "location": "wazuh-monitord",
+      "anomaly_score": -0.0004851195741280012,
       "severity": "medium",
       "feature_vector": [
-        8.0,
-        18.0,
-        5.0,
-        5503.0,
-        1.0,
-        104.0
-      ]
-    },
-    {
-      "timestamp": "2026-04-15T08:18:31.515Z",
-      "rule_id": 5503,
-      "rule_level": 5,
-      "description": "PAM: User login failed.",
-      "agent": "MATQKO",
-      "location": "journald",
-      "anomaly_score": -0.043603573916343064,
-      "severity": "medium",
-      "feature_vector": [
-        8.0,
-        18.0,
-        5.0,
-        5503.0,
-        1.0,
-        104.0
+        12.0,
+        54.0,
+        3.0,
+        502.0,
+        0.0,
+        1.0
       ]
     }
   ]
