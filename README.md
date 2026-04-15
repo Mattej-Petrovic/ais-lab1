@@ -90,3 +90,53 @@
 - FIM-test: ändring av /etc/crontab → "Integrity checksum changed" inom 30 sek
 - 18 nya larm under testet (495→513)
 - Resultat dokumenterat i docs/attack_test_results.md
+
+### Steg 15: Jämförelse regelbaserad vs AI-stödd detektion (2026-04-15)
+- 529 larm analyserade med båda metoderna
+- Regelbaserad: 18 detekterade händelser (deterministisk, realtid ~8 sek)
+- AI-stödd: 25 detekterade händelser (+38 % fler än regelbaserad)
+- Kombinerat: 29 unika händelser (+62 % täckning jämfört med enbart regelbaserad)
+- Falsklarmfrekvens AI: 12 % för critical (Wazuh-omstarter felklassificerade)
+- AI:s unika förmågor: ovanliga inloggningstider, kombination av svaga signaler, okända mönster
+- VG-krav uppfyllt: >40 % förbättring av detektionstäckning med kombinerat system
+- Dokumenterat i docs/detection_comparison.md
+
+### Steg 16: Custom Active Response (2026-04-15)
+- Eget AR-skript scripts/custom-ar.sh skapat
+- Placerat i managern: /var/ossec/active-response/bin/custom-ar (chmod 750, chown root:wazuh)
+- Utöver standard firewall-drop: strukturerad loggning till /var/log/custom_ar.log
+- Skickar syslog-post i ai_detector-format → triggar Wazuh-regler 100010-100012
+- AR konfigurerad i ossec-manager.conf: nivå ≥ 10, timeout 600 sek
+- Konfiguration sparad i configs/ossec-manager.conf
+
+### Steg 17: Responsplaybook (2026-04-15)
+- Python-skript: scripts/response_playbook.py
+- Läser alert_report.json och kör automatiserade åtgärder per allvarlighetsgrad:
+  - critical → blockera IP (iptables), logga incident, skriv AI-larm
+  - high → granskningslogg + AI-larm
+  - medium → trendlogg
+- RFC1918 + loopback skyddas av SAFE_NETWORKS (blockeras aldrig)
+- Loggar: scripts/playbook_run.log, /var/log/incident_response.log, /var/log/ai_alerts.log
+- Output: scripts/playbook_report.json
+
+### Steg 18: End-to-end pipeline-test (2026-04-15)
+- Hydra brute force mot localhost:22 (10 SSH-fel på 8 sekunder)
+- FIM-trigger: /etc/crontab modifierad
+- Wazuh-detektion: 1452 → 1474 larm (+22 nya), regel 100001 triggar efter ~2 sek
+- AI-analys: 22 anomalier detekterade, regel 100001 rankad critical (score -0.06)
+- Klassificering: critical=8, high=4, medium=10
+- AI-larm skrivna till /var/log/ai_alerts.log → regler 100010-100012 triggar
+- Playbook: 0 IP-blockeringar (src_ip=127.0.0.1 = loopback, korrekt beteende)
+- Total latens attack → playbook-åtgärd: ~30-35 sekunder
+- Dokumenterat i docs/pipeline_test_results.md
+
+### Steg 19: Arkitekturdokumentation (2026-04-15)
+- Nätverksdiagram: Windows 11 host → WSL2 (172.31.208.x) → Docker bridge (172.17.0.0/16) → 3 containrar + WSL-agent
+- Dataflödesschema: auth.log/FIM/PAM → Wazuh Agent → Manager → OpenSearch → AI-pipeline → Respons
+- Komponenttabell: 10 komponenter med version, placering och roll
+- Detektionsregler: 9 egna regler (100001-100012) + 7 standardregler dokumenterade
+- Responsåtgärder: 6 trigger/åtgärd-par med timeout och utförare
+- Säkerhetslager: 5 lager (nätverksnivå, autentisering, FIM, AI-detektion, respons)
+- Kryptering: AES (agent↔manager), TLS/Filebeat (manager↔indexer), HTTPS (dashboard)
+- Alla VG-krav bekräftade uppfyllda
+- Dokumenterat i docs/architecture.md
