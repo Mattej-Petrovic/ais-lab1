@@ -16,42 +16,6 @@
       <id>T1110</id>
     </mitre>
     <group>authentication_failures,pci_dss_11.4,gdpr_IV_35.7.d,</group>
-
-<!-- Steg 14: Regler for AI-genererade larm fran anomaly_detector + alert_manager -->
-<group name="local,ai_detection,">
-
-  <!-- Regel 100010: Valfri AI-anomali detekterad -->
-  <!-- Matchar via decoder ai_alert (program_name=ai_detector) -->
-  <rule id="100010" level="7">
-    <decoded_as>ai_alert</decoded_as>
-    <match>AI_ALERT</match>
-    <description>AI-anomalidetektering: avvikande handelse identifierad</description>
-    <group>ai_detection,</group>
-  </rule>
-
-  <!-- Regel 100011: AI-klassificerat HIGH-larm -->
-  <rule id="100011" level="10">
-    <if_sid>100010</if_sid>
-    <match>high</match>
-    <description>AI-larm: HOG prioritet — mojlig sakerhetsincident</description>
-    <mitre>
-      <id>T1059</id>
-    </mitre>
-    <group>ai_detection,pci_dss_11.4,</group>
-  </rule>
-
-  <!-- Regel 100012: AI-klassificerat CRITICAL-larm -->
-  <rule id="100012" level="13">
-    <if_sid>100010</if_sid>
-    <match>critical</match>
-    <description>AI-larm: KRITISK prioritet — omedelbar atgard kravs</description>
-    <mitre>
-      <id>T1059</id>
-    </mitre>
-    <group>ai_detection,pci_dss_11.4,gdpr_IV_35.7.d,</group>
-  </rule>
-
-</group>
   </rule>
 
   <!-- Regel 100002: SSH brute force pa giltig anvandare - 5+ misslyckanden inom 2 minuter -->
@@ -114,6 +78,40 @@
       <id>T1548.003</id>
     </mitre>
     <group>authentication_failures,pci_dss_10.2.4,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <!-- Steg 14: Regler for AI-genererade larm fran anomaly_detector + alert_manager -->
+
+  <!-- Regel 100010: AI-larm CRITICAL (matchas forst, hogsta prioritet) -->
+  <!-- Program_name ai_detector sätts av syslog-pre-decodern. -->
+  <!-- OSSEC-regex tolkar [ som teckenklass, darfor anvander vi severity=X. -->
+  <rule id="100010" level="13">
+    <program_name>ai_detector</program_name>
+    <match>severity=critical</match>
+    <description>AI-larm: KRITISK prioritet - omedelbar atgard kravs</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>ai_detection,pci_dss_11.4,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <!-- Regel 100011: AI-larm HIGH -->
+  <rule id="100011" level="10">
+    <program_name>ai_detector</program_name>
+    <match>severity=high</match>
+    <description>AI-larm: HOG prioritet - mojlig sakerhetsincident</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>ai_detection,pci_dss_11.4,</group>
+  </rule>
+
+  <!-- Regel 100012: AI-anomali MEDIUM -->
+  <rule id="100012" level="7">
+    <program_name>ai_detector</program_name>
+    <match>severity=medium</match>
+    <description>AI-anomalidetektering: medium prioritet</description>
+    <group>ai_detection,</group>
   </rule>
 
 </group>

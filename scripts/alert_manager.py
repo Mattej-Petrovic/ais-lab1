@@ -148,7 +148,9 @@ def main():
         classified.append(entry)
 
         if log_ok:
-            msg = "[{severity}] rule={rule_id} level={rule_level} score={score:.4f} desc={description}".format(**entry)
+            # Anvand severity=X format istallet for [X] sa att Wazuh OSSEC-regex
+            # (som tolkar [ som start pa teckenklass) kan matcha palitligt.
+            msg = "severity={severity} rule={rule_id} level={rule_level} score={score:.4f} desc={description}".format(**entry)
             if severity == "critical":
                 logger.critical(msg)
             elif severity == "high":

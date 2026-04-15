@@ -64,7 +64,12 @@
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"grep -n 'syscheck' /var/ossec/etc/ossec.conf | head -20\")",
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"sed -n '100,149p' /var/ossec/etc/ossec.conf\")",
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"cp /var/ossec/etc/ossec.conf /var/ossec/etc/ossec.conf.bak && echo 'Backup OK'\")",
-      "Bash(wsl -d *)"
+      "Bash(wsl -d *)",
+      "Bash(sudo touch *)",
+      "Bash(sudo chmod *)",
+      "Read(///wsl.localhost/Ubuntu-22.04/var/log/**)",
+      "Bash(sudo -n true)",
+      "Read(///wsl.localhost/Ubuntu-22.04/var/**)"
     ]
   }
 }
