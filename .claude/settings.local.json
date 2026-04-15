@@ -43,7 +43,15 @@
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"cd /home/mattej/ais-2026/lab1 && git add -A && git commit -m 'Steg 3: Installera och registrera Wazuh-agent i WSL' 2>&1\")",
       "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"cd /home/mattej/ais-2026/lab1 && git add -A && git commit -m 'Steg 3: Installera och registrera Wazuh-agent i WSL' 2>&1\")",
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"chown mattej:mattej /home/mattej/ais-2026/lab1/configs/ossec-agent.conf && ls -la /home/mattej/ais-2026/lab1/configs/\")",
-      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"chmod 644 /home/mattej/ais-2026/lab1/configs/ossec-agent.conf\")"
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"chmod 644 /home/mattej/ais-2026/lab1/configs/ossec-agent.conf\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 ls /var/ossec/ruleset/rules/ 2>&1\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 cat /var/ossec/ruleset/rules/0095-sshd_rules.xml 2>&1 | head -80\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 grep -A5 'id=\\\\\"5710\\\\\"\\\\|id=\\\\\"5715\\\\\"\\\\|id=\\\\\"5720\\\\\"\\\\|id=\\\\\"5716\\\\\"' /var/ossec/ruleset/rules/0095-sshd_rules.xml 2>&1 | head -60\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 grep -A6 'id=\\\\\"5503\\\\\"\\\\|id=\\\\\"5402\\\\\"' /var/ossec/ruleset/rules/0085-pam_rules.xml 2>&1 | head -30\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 grep -A6 'id=\\\\\"5901\\\\\"\\\\|id=\\\\\"5902\\\\\"\\\\|id=\\\\\"5903\\\\\"' /var/ossec/ruleset/rules/0285-systemd_rules.xml 2>&1 | head -40\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 grep -A6 'level=\\\\\"12\\\\\"\\\\|level=\\\\\"13\\\\\"\\\\|level=\\\\\"14\\\\\"' /var/ossec/ruleset/rules/0280-attack_rules.xml 2>&1 | head -60\")",
+      "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"mkdir -p /home/mattej/ais-2026/lab1/docs && ls /home/mattej/ais-2026/lab1/docs/\")",
+      "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"cd /home/mattej/ais-2026/lab1 && git add -A && git commit -m 'Steg 4-5: Verifiera agent, dokumentera standardregler' 2>&1\")"
     ]
   }
 }
