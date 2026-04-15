@@ -1,0 +1,6 @@
+<!-- Local Decoders for AI anomaly alerts -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<decoder name="ai_alert">
+    <program_name>ai_detector</program_name>
+</decoder>

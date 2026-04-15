@@ -56,6 +56,33 @@
 - Dashboard: "Labb1 - Säkerhetsöversikt"
 - Skärmdumpar i screenshots/
 
+### Steg 11: Exportera baslinjedata (2026-04-15)
+- 529 larm exporterade från Wazuh Indexer (OpenSearch) via API på port 9200
+- Index: wazuh-alerts-4.x-2026.04.15
+- Sparad som scripts/baseline_alerts.json
+
+### Steg 12: Anomalidetektering med Isolation Forest (2026-04-15)
+- Python-skript: scripts/anomaly_detector.py
+- Modell: Isolation Forest (scikit-learn), contamination=5%, 6 features per larm
+- Features: timme, minut, regelns nivå, regel-ID, agent-ID, larmtäthet per minut
+- Resultat: 25 anomalier detekterade av 529 (4.7%)
+- Topp-anomali: Wazuh server restart (ovanlig tidpunkt, hög IF-score)
+- Output: scripts/anomalies.json
+
+### Steg 13: Larmhanterare (2026-04-15)
+- Python-skript: scripts/alert_manager.py
+- Klassificerar anomalier i critical/high/medium baserat på IF-score och regel-ID
+- Skriver AI-larm till /var/log/ai_alerts.log i syslog-format
+- Svårighetsfördelning: critical=4, high=14, medium=7
+- Output: scripts/alert_report.json
+
+### Steg 14: Integrera AI-larm med Wazuh (2026-04-15)
+- Agentens ossec.conf uppdaterad: /var/log/ai_alerts.log övervakas
+- Decoder: configs/local_decoder.xml (matchar program_name=ai_detector)
+- Regler 100010/100011/100012 tillagda i local_rules.xml (nivå 7/10/13)
+- Verifierat: AI-larm flödar från /var/log/ai_alerts.log → agent → manager
+- Larm genereras i Wazuh Dashboard med källa "any->/var/log/ai_alerts.log"
+
 ### Steg 10: Simulerade attacker (2026-04-15)
 - SSH-server startad i WSL (OpenSSH 8.9p1, port 22)
 - Hydra brute force: 10 försök mot root → larm nivå 10 (regel 5763 + 100006)
