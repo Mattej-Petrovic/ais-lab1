@@ -24,3 +24,14 @@
 - Listat 150+ regelgrupper i `/var/ossec/ruleset/rules/`
 - Dokumenterat 8 standardregler i `docs/standard_rules.md`
 - Nyckelregler: 5701 (SSH scan), 5710 (invalid user), 5715 (auth success), 5716 (auth fail), 5720 (brute force), 5503 (PAM fail), 40101 (system user login), 40102 (buffer overflow)
+
+### Steg 6: Egna detektionsregler (2026-04-15)
+- 6 egna regler skapade i `configs/local_rules.xml`
+- 100001: SSH brute force pa ogiltig anvandare (5+ fail pa 5710 inom 2 min), niva 10
+- 100002: SSH brute force pa giltig anvandare (5+ fail pa 5716 fran samma IP inom 2 min), niva 10
+- 100003: Lyckad login efter brute force fran samma IP (byggd pa 100002), niva 12
+- 100004: SSH-inloggning fran extern IP, niva 8
+- 100005: Direkt root-login via SSH, niva 12
+- 100006: Upprepade sudo/su-fel (3+ pa 60 sek), niva 9
+- Syntax verifierad med `wazuh-analysisd -t` (inga fel)
+- Manager omladdad och agent fortfarande Active

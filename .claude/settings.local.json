@@ -51,7 +51,16 @@
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 grep -A6 'id=\\\\\"5901\\\\\"\\\\|id=\\\\\"5902\\\\\"\\\\|id=\\\\\"5903\\\\\"' /var/ossec/ruleset/rules/0285-systemd_rules.xml 2>&1 | head -40\")",
       "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 grep -A6 'level=\\\\\"12\\\\\"\\\\|level=\\\\\"13\\\\\"\\\\|level=\\\\\"14\\\\\"' /var/ossec/ruleset/rules/0280-attack_rules.xml 2>&1 | head -60\")",
       "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"mkdir -p /home/mattej/ais-2026/lab1/docs && ls /home/mattej/ais-2026/lab1/docs/\")",
-      "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"cd /home/mattej/ais-2026/lab1 && git add -A && git commit -m 'Steg 4-5: Verifiera agent, dokumentera standardregler' 2>&1\")"
+      "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"cd /home/mattej/ais-2026/lab1 && git add -A && git commit -m 'Steg 4-5: Verifiera agent, dokumentera standardregler' 2>&1\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker cp single-node-wazuh.manager-1:/var/ossec/etc/rules/local_rules.xml /home/mattej/ais-2026/lab1/configs/local_rules.xml && chown mattej:mattej /home/mattej/ais-2026/lab1/configs/local_rules.xml && echo OK\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker cp /home/mattej/ais-2026/lab1/configs/local_rules.xml single-node-wazuh.manager-1:/var/ossec/etc/rules/local_rules.xml && echo 'Kopierad till manager'\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 /var/ossec/bin/wazuh-analysisd -t 2>&1\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker cp /home/mattej/ais-2026/lab1/configs/local_rules.xml single-node-wazuh.manager-1:/var/ossec/etc/rules/local_rules.xml && docker exec single-node-wazuh.manager-1 /var/ossec/bin/wazuh-analysisd -t 2>&1\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 /var/ossec/bin/wazuh-control restart 2>&1\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 grep -r '100001\\\\|100002\\\\|100003\\\\|100004\\\\|100005\\\\|100006' /var/ossec/logs/ossec.log 2>&1 | tail -5 || echo 'Inga fel i loggen for dessa regel-ID'\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 tail -10 /var/ossec/logs/ossec.log 2>&1\")",
+      "Bash(wsl -d Ubuntu-22.04 -u root -- bash -c \"docker exec single-node-wazuh.manager-1 /var/ossec/bin/agent_control -l 2>&1\")",
+      "Bash(wsl -d Ubuntu-22.04 -u mattej -- bash -c \"cd /home/mattej/ais-2026/lab1 && git add -A && git commit -m 'Steg 6: Skapa 6 egna detektionsregler i local_rules.xml' 2>&1\")"
     ]
   }
 }

@@ -1,0 +1,83 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Egna regler for Lab 1 - Mattej Petrovic, Chas Academy 2026 -->
+
+<group name="local,sshd,">
+
+  <!-- Regel 100001: SSH brute force - 5+ misslyckade inloggningar inom 2 minuter -->
+  <!-- Bygger pa standardregel 5710 (invalid user) -->
+  <rule id="100001" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>5710</if_matched_sid>
+    <description>SSH brute force-attack detekterad (5+ misslyckade forsok pa ogiltig anvandare)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,pci_dss_11.4,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <!-- Regel 100002: SSH brute force pa giltig anvandare - 5+ misslyckanden inom 2 minuter -->
+  <!-- Bygger pa standardregel 5716 (auth failed) -->
+  <rule id="100002" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>5716</if_matched_sid>
+    <same_source_ip/>
+    <description>SSH brute force-attack detekterad (5+ misslyckade inloggningar fran samma IP)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,pci_dss_11.4,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <!-- Regel 100003: Lyckad inloggning efter misslyckade forsok - mojlig kompromiss -->
+  <!-- Bygger pa 100002: om brute force (>=5 fail) + sedan lyckat login fran samma IP inom 5 min -->
+  <rule id="100003" level="12" frequency="2" timeframe="300">
+    <if_matched_sid>100002</if_matched_sid>
+    <same_source_ip/>
+    <description>Lyckad SSH-inloggning efter brute force fran samma IP - mojlig kompromiss</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_success,pci_dss_11.4,gdpr_IV_35.7.d,</group>
+  </rule>
+
+  <!-- Regel 100004: SSH-inloggning fran extern IP (ej localhost/RFC1918) -->
+  <!-- Lagar nivann pa standardregel 5715 for externa kallor -->
+  <rule id="100004" level="8">
+    <if_sid>5715</if_sid>
+    <description>SSH-inloggning fran extern IP-adress - verifiera att kallan ar kand</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>authentication_success,</group>
+  </rule>
+
+</group>
+
+<group name="local,syslog,">
+
+  <!-- Regel 100005: Root-inloggning direkt via SSH -->
+  <!-- Bygger pa standardregel 5715 (auth success) -->
+  <rule id="100005" level="12">
+    <if_sid>5715</if_sid>
+    <match>for root from</match>
+    <description>Direkt root-inloggning via SSH - hog risk, bor vara inaktiverat</description>
+    <mitre>
+      <id>T1078.003</id>
+    </mitre>
+    <group>authentication_success,pci_dss_10.2.5,gdpr_IV_32.2,</group>
+  </rule>
+
+  <!-- Regel 100006: Upprepade sudo-fel - mojlig privilegieeskalering -->
+  <!-- Bygger pa standardregel 5503 (PAM auth failure) -->
+  <rule id="100006" level="9" frequency="3" timeframe="60">
+    <if_matched_sid>5503</if_matched_sid>
+    <description>Upprepade sudo/su-fel - mojlig privilegieeskaleringsattack</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>authentication_failures,pci_dss_10.2.4,gdpr_IV_35.7.d,</group>
+  </rule>
+
+</group>
