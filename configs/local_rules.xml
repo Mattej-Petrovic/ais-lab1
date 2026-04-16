@@ -3,7 +3,7 @@
 <!-- Modify it at your will. -->
 <!-- Copyright (C) 2015, Wazuh Inc. -->
 
-<!-- Egna regler for Lab 1 - Mattej Petrovic, Chas Academy 2026 -->
+<!-- Egna regler for Lab 1 -->
 
 <group name="local,sshd,">
 
